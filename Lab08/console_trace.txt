@@ -1,0 +1,48 @@
+[S1] Listening on 127.0.0.1:63072
+[S2] Listening on 127.0.0.1:63073
+[S3] Listening on 127.0.0.1:63074
+[S4] Listening on 127.0.0.1:63075
+[S5] Listening on 127.0.0.1:63076
+
+======== LAB 08: GOSSIP + GIFFORD QUORUM ========
+[SYSTEM] 5 TCP replicas started; NR=3 NW=3
+[SYSTEM] Quorum valid: NR+NW=6>5 and NW=3>2.5
+[CLIENT] Prepare write NW=3 from ['S1', 'S2', 'S3'] -> None
+
+[CLIENT] WRITE key='user1' value='Bob' Ver 1 (NW=3)
+[S1] WRITE ACK Ver 1 (tombstone=False)
+[S2] WRITE ACK Ver 1 (tombstone=False)
+[S3] WRITE ACK Ver 1 (tombstone=False)
+[SYSTEM] Write COMMITTED with 3 ACKs; other replicas may be stale
+[STATUS] S1=Bob/v1 | S2=Bob/v1 | S3=Bob/v1 | S4=empty | S5=empty
+[CLIENT] Read NR=3 from ['S3', 'S4', 'S5'] -> {'value': 'Bob', 'version_number': 1, 'is_tombstone': False, 'origin': '35643cc9849240818f8bdd7cb5803189'}
+
+[SYSTEM] Gossip runs every 2 seconds on each replica
+[S5] Gossip received: key=user1 ver=1 tombstone=False
+[GOSSIP] S1 <-> S5 (Push-Pull), updated_keys=0
+[GOSSIP] S2 <-> S1 (Push-Pull), updated_keys=0
+[GOSSIP] S5 <-> S1 (Push-Pull), updated_keys=0
+[GOSSIP] S3 <-> S5 (Push-Pull), updated_keys=0
+[GOSSIP] S4 <-> S1 (Push-Pull), updated_keys=1
+[S4] Memory updated: key=user1 ver=1 tombstone=False
+[STATUS] S1=Bob/v1 | S2=Bob/v1 | S3=Bob/v1 | S4=Bob/v1 | S5=Bob/v1
+[CLIENT] Prepare write NW=3 from ['S1', 'S2', 'S3'] -> {'value': 'Bob', 'version_number': 1, 'is_tombstone': False, 'origin': '35643cc9849240818f8bdd7cb5803189'}
+
+[CLIENT] DELETE key='user1' -> Tombstone Ver 2 (NW=3)
+[S1] WRITE ACK Ver 2 (tombstone=True)
+[S2] WRITE ACK Ver 2 (tombstone=True)
+[S3] WRITE ACK Ver 2 (tombstone=True)
+[SYSTEM] Write COMMITTED with 3 ACKs; other replicas may be stale
+[STATUS] S1=TOMBSTONE/v2 | S2=TOMBSTONE/v2 | S3=TOMBSTONE/v2 | S4=Bob/v1 | S5=Bob/v1
+[S5] Gossip received: key=user1 ver=2 tombstone=True
+[GOSSIP] S1 <-> S5 (Push-Pull), updated_keys=0
+[GOSSIP] S2 <-> S3 (Push-Pull), updated_keys=0
+[GOSSIP] S5 <-> S2 (Push-Pull), updated_keys=0
+[GOSSIP] S4 <-> S2 (Push-Pull), updated_keys=1
+[S4] Memory updated: key=user1 ver=2 tombstone=True
+[GOSSIP] S3 <-> S2 (Push-Pull), updated_keys=0
+
+[SYSTEM] All 5 replicas converged to TOMBSTONE!
+[STATUS] S1=TOMBSTONE/v2 | S2=TOMBSTONE/v2 | S3=TOMBSTONE/v2 | S4=TOMBSTONE/v2 | S5=TOMBSTONE/v2
+[CLIENT] Read NR=3 from ['S4', 'S5', 'S1'] -> {'value': None, 'version_number': 2, 'is_tombstone': True, 'origin': '3acba27d79d64fa2a855c7ad2eb7a326'}
+[SYSTEM] Deleted key remains absent. Demo completed.

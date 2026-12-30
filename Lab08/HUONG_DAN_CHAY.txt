@@ -1,0 +1,32 @@
+LAB 08 - GOSSIP AND QUORUM SIMULATOR
+
+YEU CAU:
+- Windows 10/11 va Python 3.9 tro len.
+- Khong can cai dat pip, khong can Redis, MongoDB hay Docker.
+
+CACH CHAY:
+1. Mo thu muc Lab08.
+2. Nhan dup chuot vao run.bat.
+3. Quan sat CMD: 5 TCP replica khoi dong, client ghi Bob (NW=3),
+   gossip dong bo, client xoa bang Tombstone Ver 2, va ca 5 node hoi tu.
+4. Khi chuong trinh dung, bam phim bat ky de dong CMD.
+
+CAU TRUC:
+- code/main.py: Client Proxy, quorum NR/NW va keo 5 node con.
+- code/node.py: TCP Socket server, bo nho key-value, luong Gossip.
+- run.bat: Chay nhanh tren Windows.
+
+
+THAY DOI NGUONG:
+- Mo CMD trong Lab08 va chay run.bat --nr 4 --nw 3 (mac dinh 3, 3).
+- Can thoa 1 <= NR, NW <= 5, NR + NW > 5 va 2 * NW > 5.
+- Doc can NR phan hoi. De ghi, proxy tim phien ban moi nhat tren NW nut
+  roi tang phien ban va doi NW xac nhan. Xoa cung dung nguong ghi NW.
+- Thu run.bat --nr 2 --nw 3 de thay he thong tu choi cau hinh sai.
+
+GHI CHU:
+- Moi node la mot tien trinh rieng, giao tiep qua TCP Socket loopback.
+- Moi node chon ngau nhien mot peer sau moi 2 giay de Push-Pull Gossip.
+- Du lieu duoc luu trong RAM, tat chuong trinh la mat du lieu.
+- Day la demo don gian cho mon Hoc thong phan tan; chua co CSDL luu ben.
+- Khong co bo unit test hoac cac buoc kiem thu rieng vi de khong yeu cau.
