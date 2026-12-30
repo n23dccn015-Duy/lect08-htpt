@@ -10,26 +10,7 @@ Học viện Công nghệ Bưu chính Viễn thông - Phân viện Thành phố 
 
 Khởi động năm tiến trình replica S1–S5 giao tiếp qua socket. Proxy kiểm tra quorum Gifford với NR và NW tùy chỉnh và chọn bản mới nhất khi đọc. Mỗi nút chọn ngẫu nhiên một nút khác để trao đổi Push-Pull mỗi 2 giây. Đánh dấu khóa đã xóa bằng tombstone và ghi log hội tụ.
 
-[Mã nguồn](Lab08/code/) · [Nhật ký chạy](Lab08/console_trace.txt) · [Bài tập và lời giải](B%C3%A0i%20T%E1%BA%ADp.docx) · [Báo cáo thiết kế](B%C3%A1o%20C%C3%A1o.docx)
-
-<details>
-<summary>Đề bài gốc và tiêu chí chấm · Nhóm 2, dòng 7 trong bảng giao bài</summary>
-
-**Distributed Gossip & Quorum KV Store Simulator**<br>
-Python, Java, or Go (TCP/UDP Sockets)
-
-5 replica servers (S1..S5) combining Gifford Quorums (NR, NW), 2s Push-Pull Anti-Entropy gossip, and Tombstones.
-
-Replica & proxy code, anti-entropy convergence & tombstone trace logs, design report.
-
-- Gifford Quorum Voting Implementation (35%): Configurable NR/NW thresholds and highest-version read resolution.
-- Anti-Entropy Sync Logic (30%): Periodic 2-second Push-Pull gossip synchronization between random peers.
-- Tombstone Handling (25%): Death Certificates (is_tombstone) for reliable distributed key deletions.
-- Documentation (10%): Clear code comments and architectural summary of convergence behavior.
-
-</details>
-
-Nội dung thực hành theo tài liệu Lecture 08, trang 41–43 của tệp PDF.
+[Mã nguồn](Lab08/code/) · [Nhật ký chạy](Lab08/console_trace.txt) · [Bài tập và lời giải](B%C3%A0i%20T%E1%BA%ADp.pdf) · [Báo cáo thiết kế](B%C3%A1o%20C%C3%A1o.pdf)
 
 ## Cài đặt và chạy
 
